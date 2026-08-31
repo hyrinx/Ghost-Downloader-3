@@ -4,10 +4,43 @@ import sys
 from os import PathLike
 from pathlib import Path
 
-from PySide6.QtCore import QMimeData, QProcess, QUrl, Qt
+from PySide6.QtCore import QLocale, QMimeData, QProcess, QUrl, Qt
 from PySide6.QtGui import QDesktopServices, QDrag
 from PySide6.QtWidgets import QApplication, QWidget
 from loguru import logger
+
+
+def buildFontFamilies(locale: QLocale, defaultFamily: str) -> list[str]:
+    locale = locale if locale.script() != QLocale.Script.AnyScript else QLocale.system()
+    script = locale.script()
+
+    if sys.platform == "darwin":
+        if script == QLocale.Script.TraditionalHanScript and locale.territory() in (
+            QLocale.Country.HongKong, QLocale.Country.Macau,
+        ):
+            chain = ["PingFang HK", "PingFang TC", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo"]
+        elif script == QLocale.Script.TraditionalHanScript:
+            chain = ["PingFang TC", "PingFang HK", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo"]
+        elif script == QLocale.Script.JapaneseScript:
+            chain = ["Hiragino Sans", "PingFang SC", "PingFang TC", "Apple SD Gothic Neo"]
+        elif script == QLocale.Script.KoreanScript:
+            chain = ["Apple SD Gothic Neo", "PingFang SC", "PingFang TC", "Hiragino Sans"]
+        else:
+            chain = ["PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo"]
+        return [defaultFamily] + chain
+
+    if sys.platform == "win32":
+        if script == QLocale.Script.TraditionalHanScript:
+            chain = ["Microsoft JhengHei UI", "Microsoft YaHei UI", "Yu Gothic UI", "Malgun Gothic"]
+        elif script == QLocale.Script.JapaneseScript:
+            chain = ["Yu Gothic UI", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic"]
+        elif script == QLocale.Script.KoreanScript:
+            chain = ["Malgun Gothic", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Yu Gothic UI"]
+        else:
+            chain = ["Microsoft YaHei UI", "Microsoft JhengHei UI", "Yu Gothic UI", "Malgun Gothic"]
+        return ["Segoe UI"] + chain
+
+    return [defaultFamily]
 
 
 def _sendForegroundInput() -> None:

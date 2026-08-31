@@ -1,10 +1,10 @@
 YEAR = 2026
 AUTHOR = "XiaoYouChR"
-VERSION = "4.3.4"
+VERSION = "4.3.7"
 BUILD_VERSION = VERSION.split("-")[0]
 DESKTOP_ID = "io.github.xiaoyouchr.GhostDownloader"
 DESKTOP_OBJECT_PATH = "/" + DESKTOP_ID.replace(".", "/")
-LATEST_EXTENSION_VERSION = "2.1.3"
+LATEST_EXTENSION_VERSION = "2.2.0"
 AUTHOR_URL = "https://space.bilibili.com/437313511"
 DONATE_URL = "https://gd.xychr.com/docs/donate/"
 FEEDBACK_URL = "https://github.com/XiaoYouChR/Ghost-Downloader-3/issues"
